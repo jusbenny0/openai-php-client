@@ -19,3 +19,11 @@ it('can be created from a string with https protocol', function () {
 
     expect($baseUri->toString())->toBe('https://api.openai.com/v1/');
 });
+
+it('does not duplicate a trailing slash', function (string $baseUri, string $expected) {
+    expect(BaseUri::from($baseUri)->toString())->toBe($expected);
+})->with([
+    'without protocol' => ['api.openai.com/v1/', 'https://api.openai.com/v1/'],
+    'http protocol' => ['http://localhost:11434/v1/', 'http://localhost:11434/v1/'],
+    'https protocol' => ['https://generativelanguage.googleapis.com/v1beta/openai/', 'https://generativelanguage.googleapis.com/v1beta/openai/'],
+]);
